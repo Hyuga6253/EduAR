@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAR - Pembelajaran Interaktif</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>EduAR</h1>
+        <p>Belajar dengan pengalaman Augmented Reality</p>
+    </header>
+    <main>
+        <h2>Pilih Subjek</h2>
+        <div class="subjek">
+            <button onclick="pilihSubjek ('Sejarah')">Sejarah</button>
+            <button onclick="pilihSubjek ('Matematik')">Matematik</button>
+            <button onclick="pilihSubjek ('Sains')">Sains</button>
+            <button onclick="pilihSubjek ('RBT')">RBT</button>
+        </div>
+        <p id="paparan">Sila pilih subjek untuk bermula.</p>
+    </main>
+   
+    <script>
+        function pilihSubjek(subjek)
+        {
+            document.getElementById("paparan").innerHTML = "Anda memilih subjek "+subjek;
+        }
+    </script>
+</body>
+</html>
