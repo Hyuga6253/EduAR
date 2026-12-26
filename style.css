@@ -1,49 +1,115 @@
-body
-{
-    background-color: #f0f4f8;
-    font-family: Arial,sans-serif;
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f3f6fa;
+    font-family: Arial, sans-serif;
     margin: 0;
+    color: #243447;
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #102d46, #174ea6);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+header h1 {
+    font-size: 42px;
+    margin: 0 0 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 16px;
+    margin: 0;
+    color: #dce8f5;
+    line-height: 1.6;
+}
+
+/* MAIN CONTENT */
+main {
+    max-width: 850px;
+    margin: 55px auto;
+    padding: 40px 25px;
+    background-color: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(20, 50, 80, 0.08);
     text-align: center;
 }
-header
-{
-    background-color: #174ea6;
-    color: white;
-    font-size: 35px 15px;
+
+main h2 {
+    font-size: 28px;
+    color: #102d46;
+    margin: 0 0 25px;
 }
-header h1
-{
-    font-size: 40px;
-    margin: 0;
-}
-main
-{
-    padding: 35px 15px;
-}
-.subjek
-{
+
+/* SUBJECT BUTTON */
+.subjek {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
 }
-button
-{
-    background-color: #198754;
+
+button {
+    background: linear-gradient(135deg, #198754, #146c43);
     color: white;
-    padding: 12px 24px;
+    padding: 15px 45px;
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 4px 12px rgba(25, 135, 84, 0.2);
 }
-button:hover
-{
-    background-color: #146c43;
+
+button:hover {
+    background: #105c38;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(25, 135, 84, 0.25);
 }
-#paparan
-{
+
+/* DISPLAY MESSAGE */
+#paparan {
     margin-top: 30px;
-    font-size: 20px;
-    color: #174ea6;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #526579;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    header {
+        padding: 28px 15px;
+    }
+
+    header h1 {
+        font-size: 34px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    main {
+        margin: 30px 15px;
+        padding: 30px 18px;
+    }
+
+    main h2 {
+        font-size: 23px;
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+    }
 }
