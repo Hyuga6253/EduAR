@@ -86,7 +86,7 @@
 
     <a-scene
 
-        mindar-image="imageTargetSrc: ./targets.mind;"
+        mindar-image="imageTargetSrc: ./targets%20(2).mind;"
 
         color-space="sRGB"
 
@@ -115,7 +115,23 @@
                 webkit-playsinline>
 
             </video>
+<video
 
+                id="videoTexture2"
+
+                src="./panelkedua.mp4"
+
+                preload="auto"
+
+                muted
+
+                loop
+
+                playsinline
+
+                webkit-playsinline>
+
+            </video>
         </a-assets>
 
         <a-camera
@@ -143,59 +159,103 @@
             </a-video>
 
         </a-entity>
+        <a-entity id="comicTarget2"
+
+            mindar-image-target="targetIndex: 1">
+
+            <a-video
+
+                src="#videoTexture"
+
+                width="1"
+
+                height="0.5625"
+
+                position="0 0 0.1">
+
+            </a-video>
+
+        </a-entity>
 
     </a-scene>
 
-    <script>
+  <script>
 
-        const video = document.querySelector("#videoTexture");
+    const video1 = document.querySelector("#videoTexture");
 
-        const target = document.querySelector("#comicTarget");
+    const video2 = document.querySelector("#videoTexture2");
 
-        const audioButton = document.querySelector("#audioButton");
+    const target1 = document.querySelector("#comicTarget");
 
-        target.addEventListener("targetFound", () => {
+    const target2 = document.querySelector("#comicTarget2");
 
-            audioButton.style.display = "block";
+    const audioButton = document.querySelector("#audioButton");
 
-            video.muted = true;
+    let activeVideo = null;
 
-            video.play().catch(error => {
+    function playAR(video) {
 
-                console.log("Video belum boleh dimainkan:", error);
+        if (activeVideo && activeVideo !== video) {
 
-            });
+            activeVideo.pause();
+
+            activeVideo.currentTime = 0;
+
+        }
+
+        activeVideo = video;
+
+        activeVideo.muted = true;
+
+        audioButton.style.display = "block";
+
+        audioButton.textContent = "🔊 Hidupkan Suara";
+
+        video.play().catch(error => {
+
+            console.log("Video belum boleh dimainkan:", error);
 
         });
 
-        target.addEventListener("targetLost", () => {
+    }
 
-            video.pause();
+    function stopAR(video) {
+
+        video.pause();
+
+        if (activeVideo === video) {
+
+            activeVideo = null;
 
             audioButton.style.display = "none";
 
-        });
+        }
 
-        audioButton.addEventListener("click", () => {
+    }
 
-            video.muted = !video.muted;
+    target1.addEventListener("targetFound", () => playAR(video1));
 
-            if (!video.paused) {
+    target1.addEventListener("targetLost", () => stopAR(video1));
 
-                video.play();
+    target2.addEventListener("targetFound", () => playAR(video2));
 
-            }
+    target2.addEventListener("targetLost", () => stopAR(video2));
 
-            audioButton.textContent = video.muted
+    audioButton.addEventListener("click", () => {
 
-                ? "🔊 Hidupkan Suara"
+        if (!activeVideo) return;
 
-                : "🔇 Matikan Suara";
+        activeVideo.muted = !activeVideo.muted;
 
-        });
+        audioButton.textContent = activeVideo.muted
 
-    </script>
+            ? "🔊 Hidupkan Suara"
 
+            : "🔇 Matikan Suara";
+
+    });
+
+</script>
 </body>
 
 </html>
