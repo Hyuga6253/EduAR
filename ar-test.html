@@ -1,261 +1,236 @@
 <!DOCTYPE html>
-
 <html lang="ms">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>EduAR - AR Test</title>
 
     <script src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.1.4/dist/mindar-image.prod.js"></script>
-
     <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
-
     <script src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.1.4/dist/mindar-image-aframe.prod.js"></script>
 
     <style>
-
         body {
-
             margin: 0;
-
         }
 
         #audioButton {
-
             display: none;
-
             position: fixed;
-
             bottom: 25px;
-
             left: 50%;
-
             transform: translateX(-50%);
-
             z-index: 9999;
-
             padding: 14px 24px;
-
             border: none;
-
             border-radius: 30px;
-
             background: #198754;
-
             color: white;
-
             font-size: 16px;
-
             font-weight: bold;
-
         }
-
     </style>
-
 </head>
 
 <body>
 
     <button id="audioButton">🔊 Hidupkan Suara</button>
 
-    <video
-
-        id="arVideo"
-
-        src="./20261226_163513_0000.mp4"
-
-        preload="auto"
-
-        muted
-
-        loop
-
-        playsinline
-
-        webkit-playsinline
-
-        crossorigin="anonymous"
-
-        style="display:none">
-
-    </video>
-
     <a-scene
-
-        mindar-image="imageTargetSrc: ./targets%20(2).mind;"
-
+        mindar-image="imageTargetSrc: ./targetscompleted.mind;"
         color-space="sRGB"
-
         renderer="colorManagement: true"
-
         vr-mode-ui="enabled: false"
-
         device-orientation-permission-ui="enabled: false">
 
         <a-assets>
 
+            <!-- PANEL 1 -->
             <video
-
                 id="videoTexture"
-
                 src="./20261226_163513_0000.mp4"
-
                 preload="auto"
-
                 muted
-
                 loop
-
                 playsinline
-
                 webkit-playsinline>
-
             </video>
-<video
 
+            <!-- PANEL 2 -->
+            <video
                 id="videoTexture2"
-
                 src="./panelkedua.MP4"
-
                 preload="auto"
-
                 muted
-
                 loop
-
                 playsinline
-
                 webkit-playsinline>
-
             </video>
+
+            <!-- PANEL 3 -->
+            <video
+                id="videoTexture3"
+                src="./paneltiga.mp4"
+                preload="auto"
+                muted
+                loop
+                playsinline
+                webkit-playsinline>
+            </video>
+
+            <!-- PANEL 4 -->
+            <video
+                id="videoTexture4"
+                src="./panelempat.mp4"
+                preload="auto"
+                muted
+                loop
+                playsinline
+                webkit-playsinline>
+            </video>
+
         </a-assets>
 
         <a-camera
-
             position="0 0 0"
-
             look-controls="enabled: false">
-
         </a-camera>
 
-        <a-entity id="comicTarget"
-
+        <!-- PANEL 1: TARGET 1 -->
+        <a-entity
+            id="comicTarget"
             mindar-image-target="targetIndex: 1">
 
             <a-video
-
                 src="#videoTexture"
-
                 width="1"
-
                 height="0.5625"
-
                 position="0 0 0.1">
-
             </a-video>
 
         </a-entity>
-        <a-entity id="comicTarget2"
 
+        <!-- PANEL 2: TARGET 0 -->
+        <a-entity
+            id="comicTarget2"
             mindar-image-target="targetIndex: 0">
 
             <a-video
-
                 src="#videoTexture2"
-
                 width="1"
-
                 height="0.5625"
-
                 position="0 0 0.1">
+            </a-video>
 
+        </a-entity>
+
+        <!-- PANEL 3: TARGET 2 -->
+        <a-entity
+            id="comicTarget3"
+            mindar-image-target="targetIndex: 2">
+
+            <a-video
+                src="#videoTexture3"
+                width="1"
+                height="0.5625"
+                position="0 0 0.1">
+            </a-video>
+
+        </a-entity>
+
+        <!-- PANEL 4: TARGET 3 -->
+        <a-entity
+            id="comicTarget4"
+            mindar-image-target="targetIndex: 3">
+
+            <a-video
+                src="#videoTexture4"
+                width="1"
+                height="0.5625"
+                position="0 0 0.1">
             </a-video>
 
         </a-entity>
 
     </a-scene>
 
-  <script>
+    <script>
 
-    const video1 = document.querySelector("#videoTexture");
+        const videos = [
+            document.querySelector("#videoTexture"),
+            document.querySelector("#videoTexture2"),
+            document.querySelector("#videoTexture3"),
+            document.querySelector("#videoTexture4")
+        ];
 
-    const video2 = document.querySelector("#videoTexture2");
+        const targets = [
+            document.querySelector("#comicTarget"),
+            document.querySelector("#comicTarget2"),
+            document.querySelector("#comicTarget3"),
+            document.querySelector("#comicTarget4")
+        ];
 
-    const target1 = document.querySelector("#comicTarget");
+        const audioButton = document.querySelector("#audioButton");
 
-    const target2 = document.querySelector("#comicTarget2");
+        let activeVideo = null;
 
-    const audioButton = document.querySelector("#audioButton");
+        function playAR(video) {
 
-    let activeVideo = null;
+            if (activeVideo && activeVideo !== video) {
+                activeVideo.pause();
+                activeVideo.currentTime = 0;
+            }
 
-    function playAR(video) {
+            activeVideo = video;
 
-        if (activeVideo && activeVideo !== video) {
+            activeVideo.muted = true;
 
-            activeVideo.pause();
+            audioButton.style.display = "block";
+            audioButton.textContent = "🔊 Hidupkan Suara";
 
-            activeVideo.currentTime = 0;
+            video.play().catch(error => {
+                console.log("Video belum boleh dimainkan:", error);
+            });
 
         }
 
-        activeVideo = video;
+        function stopAR(video) {
 
-        activeVideo.muted = true;
+            video.pause();
 
-        audioButton.style.display = "block";
+            if (activeVideo === video) {
+                activeVideo = null;
+                audioButton.style.display = "none";
+            }
 
-        audioButton.textContent = "🔊 Hidupkan Suara";
+        }
 
-        video.play().catch(error => {
+        targets.forEach((target, index) => {
 
-            console.log("Video belum boleh dimainkan:", error);
+            target.addEventListener("targetFound", () => {
+                playAR(videos[index]);
+            });
+
+            target.addEventListener("targetLost", () => {
+                stopAR(videos[index]);
+            });
 
         });
 
-    }
+        audioButton.addEventListener("click", () => {
 
-    function stopAR(video) {
+            if (!activeVideo) return;
 
-        video.pause();
+            activeVideo.muted = !activeVideo.muted;
 
-        if (activeVideo === video) {
+            audioButton.textContent = activeVideo.muted
+                ? "🔊 Hidupkan Suara"
+                : "🔇 Matikan Suara";
 
-            activeVideo = null;
+        });
 
-            audioButton.style.display = "none";
+    </script>
 
-        }
-
-    }
-
-    target1.addEventListener("targetFound", () => playAR(video1));
-
-    target1.addEventListener("targetLost", () => stopAR(video1));
-
-    target2.addEventListener("targetFound", () => playAR(video2));
-
-    target2.addEventListener("targetLost", () => stopAR(video2));
-
-    audioButton.addEventListener("click", () => {
-
-        if (!activeVideo) return;
-
-        activeVideo.muted = !activeVideo.muted;
-
-        audioButton.textContent = activeVideo.muted
-
-            ? "🔊 Hidupkan Suara"
-
-            : "🔇 Matikan Suara";
-
-    });
-
-</script>
 </body>
-
 </html>
