@@ -66,8 +66,10 @@ body {
 
 .subtitle {
     color: #e4bd72;
-    font-size: 13px;
-    letter-spacing: 5px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-top: 15px;
+    margin-bottom: 8px;
 }
 
 .hero-content h2 {
@@ -79,8 +81,9 @@ body {
 }
 
 .description {
-    font-size: 13px;
+    font-size: 14px;
     letter-spacing: 3px;
+    margin-top: 0;
     margin-bottom: 35px;
 }
 
