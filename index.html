@@ -8,7 +8,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>EduAR - Pembelajaran Sejarah Interaktif</title>
+    <title>HISTORIA</title>
 
     <link rel="stylesheet" href="style.css">
 
@@ -16,47 +16,39 @@
 
 <body>
 
-    <header>
+    <header class="navbar">
 
-        <h1>EduAR</h1>
+        <h1>HISTORIA</h1>
 
-        <p>Belajar Sejarah dengan pengalaman Augmented Reality</p>
+        <button class="menu-button">☰</button>
 
     </header>
 
-    <main>
+    <main class="hero">
 
-        <h2>Pembelajaran Sejarah</h2>
+        <div class="hero-content">
 
-        <div class="subjek">
+            <p class="subtitle">AR-ENHANCED</p>
 
-            <button onclick="window.location.href='sejarah.html'">
+            <h2>HISTORIA</h2>
 
-                Sejarah
+            <p class="description">
+
+                E-COMIC LEARNING MODULE
+
+            </p>
+
+            <button class="start-button"
+
+                onclick="window.location.href='sejarah.html'">
+
+                START LEARNING
 
             </button>
 
         </div>
 
-        <p id="paparan">
-
-            Selamat datang ke EduAR! Pilih Sejarah untuk bermula.
-
-        </p>
-
     </main>
-
-    <script>
-
-        function pilihSubjek(subjek) {
-
-            document.getElementById("paparan").innerHTML =
-
-                "Anda memilih subjek " + subjek;
-
-        }
-
-    </script>
 
 </body>
 
