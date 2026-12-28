@@ -8,49 +8,271 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>EduAR - Sejarah</title>
+    <title>HISTORIA | Select Chapter</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .chapters-page {
+
+            min-height: 100vh;
+
+            padding: 130px 7% 60px;
+
+            background:
+
+                linear-gradient(
+
+                    rgba(5, 16, 35, 0.94),
+
+                    rgba(5, 16, 35, 0.97)
+
+                );
+
+        }
+
+        .chapters-heading {
+
+            text-align: center;
+
+            margin-bottom: 45px;
+
+        }
+
+        .chapters-heading h2 {
+
+            color: #f1d49a;
+
+            font-size: clamp(25px, 5vw, 38px);
+
+            letter-spacing: 2px;
+
+            margin: 10px 0;
+
+        }
+
+        .chapters-heading p {
+
+            color: #c5ceda;
+
+            font-size: 15px;
+
+        }
+
+        .chapter-card {
+
+            max-width: 900px;
+
+            margin: auto;
+
+            display: flex;
+
+            flex-direction: column;
+
+            background: #10213a;
+
+            border: 1px solid #b58a43;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+        }
+
+        .chapter-image {
+
+            width: 100%;
+
+            display: block;
+
+            object-fit: cover;
+
+        }
+
+        .chapter-content {
+
+            padding: 25px;
+
+        }
+
+        .chapter-number {
+
+            color: #e4bd72;
+
+            font-size: 13px;
+
+            letter-spacing: 3px;
+
+        }
+
+        .chapter-content h3 {
+
+            color: #f1d49a;
+
+            font-size: 22px;
+
+            line-height: 1.5;
+
+            margin: 10px 0;
+
+        }
+
+        .chapter-content p {
+
+            color: #d0d7e2;
+
+            line-height: 1.7;
+
+            font-size: 15px;
+
+        }
+
+        .chapter-button {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 14px 25px;
+
+            background: linear-gradient(135deg, #f2d18b, #c99a45);
+
+            color: #10213a;
+
+            border: none;
+
+            border-radius: 5px;
+
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+        }
+
+        .chapter-button:hover {
+
+            opacity: 0.85;
+
+        }
+
+        @media (min-width: 768px) {
+
+            .chapter-card {
+
+                flex-direction: row;
+
+                align-items: center;
+
+            }
+
+            .chapter-image {
+
+                width: 45%;
+
+                height: 100%;
+
+                align-self: stretch;
+
+                object-fit: cover;
+
+            }
+
+            .chapter-content {
+
+                flex: 1;
+
+                padding: 35px;
+
+            }
+
+        }
+
+    </style>
 
 </head>
 
 <body>
 
-    <header>
+    <header class="navbar">
 
-        <h1>EduAR</h1>
+        <h1>HISTORIA</h1>
 
-        <p>Portal Pembelajaran Sejarah Interaktif</p>
+        <button class="menu-button">☰</button>
 
     </header>
 
-    <main>
+    <main class="chapters-page">
 
-        <h2>Pilih Komik Sejarah</h2>
+        <div class="chapters-heading">
 
-        <p>Terokai sejarah melalui komik interaktif berasaskan AR.</p>
+            <p class="subtitle">EXPLORE HISTORY</p>
 
-        <div class="subjek">
+            <h2>SELECT HISTORICAL CHAPTER</h2>
 
-            <button onclick="pilihKomik()">
+            <p>
 
-                Komik 1: Persekutuan Tanah Melayu 1948
+                Choose a historical chapter and begin your learning journey.
 
-            </button>
+            </p>
+
+        </div>
+
+        <div class="chapter-card">
+
+            <img
+
+                src="cover-1948.jpeg"
+
+                alt="Cover Perjanjian Persekutuan Tanah Melayu 1948"
+
+                class="chapter-image"
+
+            >
+
+            <div class="chapter-content">
+
+                <span class="chapter-number">
+
+                    CHAPTER 01
+
+                </span>
+
+                <h3>
+
+                    PERJANJIAN PERSEKUTUAN TANAH MELAYU 1948
+
+                </h3>
+
+                <p>
+
+                    Explore the historical events surrounding
+
+                    the formation of the Federation of Malaya
+
+                    through an interactive educational comic
+
+                    enhanced with Augmented Reality.
+
+                </p>
+
+                <a href="ar-info.html" class="chapter-button">
+
+                    EXPLORE COMIC →
+
+                </a>
+
+            </div>
 
         </div>
 
     </main>
-
-    <script>
-
-        function pilihKomik() {
-
-            window.location.href = "ar-info.html";
-
-        }
-
-    </script>
 
 </body>
 
