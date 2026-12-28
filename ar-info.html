@@ -8,55 +8,383 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>EduAR - Arahan AR</title>
+    <title>HISTORIA | AR Instruction</title>
 
-    <link rel="stylesheet" href="style.css">
+    <style>
+
+        * {
+
+            box-sizing: border-box;
+
+        }
+
+        body {
+
+            margin: 0;
+
+            font-family: Georgia, serif;
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+
+                    rgba(5, 16, 35, 0.82),
+
+                    rgba(5, 16, 35, 0.92)
+
+                ),
+
+                url("historia-bg.jpeg");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+        }
+
+        .navbar {
+
+            width: 100%;
+
+            padding: 22px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+        .navbar h1 {
+
+            color: #e4bd72;
+
+            font-size: 25px;
+
+            letter-spacing: 4px;
+
+            margin: 0;
+
+        }
+
+        .menu-button {
+
+            background: none;
+
+            border: 1px solid #d9ad59;
+
+            color: #e4bd72;
+
+            font-size: 25px;
+
+            padding: 5px 12px;
+
+        }
+
+        .instruction-container {
+
+            width: 90%;
+
+            max-width: 1100px;
+
+            margin: 35px auto 60px;
+
+            padding: 35px;
+
+            background: rgba(8, 23, 44, 0.88);
+
+            border: 1px solid #c99a45;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+        }
+
+        .instruction-container h2 {
+
+            color: #f1d49a;
+
+            font-size: clamp(28px, 5vw, 40px);
+
+            margin: 0 0 15px;
+
+        }
+
+        .intro {
+
+            color: #ffffff;
+
+            font-size: 17px;
+
+            margin-bottom: 35px;
+
+        }
+
+        .instruction-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 22px;
+
+        }
+
+        .instruction-card {
+
+            background: #142944;
+
+            border: 1px solid #b58a43;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+        }
+
+        .instruction-card img {
+
+            width: 100%;
+
+            aspect-ratio: 1 / 1;
+
+            object-fit: cover;
+
+            display: block;
+
+        }
+
+        .instruction-content {
+
+            padding: 20px 15px;
+
+        }
+
+        .instruction-content h3 {
+
+            color: #e4bd72;
+
+            font-size: 19px;
+
+            margin: 0 0 12px;
+
+        }
+
+        .instruction-content p {
+
+            color: #ffffff;
+
+            font-size: 15px;
+
+            line-height: 1.6;
+
+            margin: 0;
+
+        }
+
+        .note {
+
+            margin-top: 30px;
+
+            color: #f1d49a;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+        }
+
+        .start-button {
+
+            display: inline-block;
+
+            margin-top: 25px;
+
+            padding: 16px 45px;
+
+            background: linear-gradient(
+
+                135deg,
+
+                #f2d18b,
+
+                #c99a45
+
+            );
+
+            color: #10213a;
+
+            border-radius: 5px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+        }
+
+        .start-button:hover {
+
+            opacity: 0.85;
+
+        }
+
+        @media (max-width: 767px) {
+
+            .navbar {
+
+                padding: 20px;
+
+            }
+
+            .instruction-container {
+
+                width: 92%;
+
+                padding: 22px 15px;
+
+                margin-top: 20px;
+
+            }
+
+            .instruction-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 20px;
+
+            }
+
+            .instruction-card {
+
+                max-width: 400px;
+
+                width: 100%;
+
+                margin: auto;
+
+            }
+
+            .instruction-card img {
+
+                aspect-ratio: 4 / 3;
+
+            }
+
+        }
+
+    </style>
 
 </head>
 
 <body>
 
-    <header>
+    <header class="navbar">
 
-        <h1>EduAR</h1>
+        <h1>HISTORIA</h1>
 
-        <p>Pembelajaran Sejarah Interaktif</p>
+        <button class="menu-button">☰</button>
 
     </header>
 
-    <main>
+    <main class="instruction-container">
 
-        <h2>Cara Menggunakan AR</h2>
+        <h2>CARA MENGGUNAKAN AR</h2>
 
-        <p>Ikuti 3 langkah mudah untuk memulakan pengalaman AR.</p>
+        <p class="intro">
 
-        <h3>1. Sediakan Komik</h3>
+            Ikuti 3 langkah mudah untuk memulakan pengalaman AR.
 
-        <p>Buka halaman komik yang ingin digunakan.</p>
+        </p>
 
-        <h3>2. Imbas Gambar</h3>
+        <div class="instruction-grid">
 
-        <p>Halakan kamera pada panel komik.</p>
+            <div class="instruction-card">
 
-        <h3>3. Tonton Animasi</h3>
+                <img src="instruction-1.jpeg"
 
-        <p>Video pembelajaran akan muncul secara automatik apabila gambar berjaya dikesan.</p>
+                     alt="Ambil komik fizikal">
 
-        <p>Pastikan pencahayaan mencukupi dan keseluruhan panel berada dalam kamera.</p>
+                <div class="instruction-content">
 
-        <button onclick="mulaAR()">MULA AR</button>
+                    <h3>1. Ambil Komik</h3>
+
+                    <p>
+
+                        Buka halaman komik yang ingin digunakan.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="instruction-card">
+
+                <img src="instruction-2.jpeg"
+
+                     alt="Imbas panel komik">
+
+                <div class="instruction-content">
+
+                    <h3>2. Imbas Gambar</h3>
+
+                    <p>
+
+                        Halakan kamera pada panel komik.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="instruction-card">
+
+                <img src="instruction-3.jpeg"
+
+                     alt="Tonton animasi AR">
+
+                <div class="instruction-content">
+
+                    <h3>3. Tonton Animasi</h3>
+
+                    <p>
+
+                        Video pembelajaran akan muncul secara
+
+                        automatik apabila gambar berjaya dikesan.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="note">
+
+            Pastikan pencahayaan mencukupi dan keseluruhan
+
+            panel berada dalam kamera.
+
+        </p>
+
+        <a href="ar-test.html" class="start-button">
+
+            MULA AR
+
+        </a>
 
     </main>
-
-    <script>
-
-        function mulaAR() {
-
-            window.location.href = "ar-test.html";
-
-        }
-
-    </script>
 
 </body>
 
