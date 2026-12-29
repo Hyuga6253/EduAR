@@ -59,49 +59,95 @@
         🎵 PLAY MUSIC
     </button>
 
-    <script>
-        const music = document.getElementById("bgMusic");
-        const frame = document.getElementById("contentFrame");
-        const button = document.getElementById("musicButton");
+   <script>
 
-        let musicStarted = false;
+    const music = document.getElementById("bgMusic");
 
-        function toggleMusic() {
-            if (music.paused) {
-                music.play().then(() => {
-                    musicStarted = true;
-                    button.textContent = "🔇 MUTE MUSIC";
-                }).catch(error => {
-                    console.log("Audio playback failed:", error);
-                });
-            } else {
-                music.pause();
-                button.textContent = "🎵 PLAY MUSIC";
-            }
+    const frame = document.getElementById("contentFrame");
+
+    const button = document.getElementById("musicButton");
+
+    let musicWanted = false;
+
+    function toggleMusic() {
+
+        if (music.paused) {
+
+            musicWanted = true;
+
+            music.play().then(() => {
+
+                button.textContent = "🔇 MUTE MUSIC";
+
+            }).catch(error => {
+
+                musicWanted = false;
+
+                console.log("Audio playback failed:", error);
+
+            });
+
+        } else {
+
+            musicWanted = false;
+
+            music.pause();
+
+            button.textContent = "🎵 PLAY MUSIC";
+
         }
 
-        frame.addEventListener("load", function() {
-            try {
-                const page = frame.contentWindow.location.pathname;
+    }
 
-                if (page.endsWith("/ar-test.html")) {
-                    music.pause();
-                    button.style.display = "none";
-                    button.textContent = "🎵 PLAY MUSIC";
-                } else {
-                    button.style.display = "block";
+    frame.addEventListener("load", function() {
 
-                    if (musicStarted && music.paused) {
-                        music.play().then(() => {
-                            button.textContent = "🔇 MUTE MUSIC";
-                        }).catch(() => {});
-                    }
+        try {
+
+            const page = frame.contentWindow.location.pathname;
+
+            const isAR = page.endsWith("/ar-test.html");
+
+            if (isAR) {
+
+                if (!music.paused) {
+
+                    musicWanted = true;
+
                 }
-            } catch (error) {
-                console.log("Page detection error:", error);
+
+                music.pause();
+
+                button.style.display = "none";
+
+            } else {
+
+                button.style.display = "block";
+
+                if (musicWanted && music.paused) {
+
+                    music.play().then(() => {
+
+                        button.textContent = "🔇 MUTE MUSIC";
+
+                    }).catch(() => {});
+
+                } else if (!musicWanted) {
+
+                    button.textContent = "🎵 PLAY MUSIC";
+
+                }
+
             }
-        });
-    </script>
+
+        } catch (error) {
+
+            console.log("Page detection error:", error);
+
+        }
+
+    });
+
+</script>
 
 </body>
 </html>
