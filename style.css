@@ -159,3 +159,30 @@ body {
         letter-spacing: 4px;
     }
 }
+
+/* MOBILE NAVBAR FIX */
+@media (max-width: 767px) {
+
+    .navbar {
+        padding: 18px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .navbar h1 {
+        font-size: 19px;
+        letter-spacing: 2px;
+        white-space: nowrap;
+    }
+
+    .menu-container {
+        flex-shrink: 0;
+    }
+
+    .menu-button {
+        font-size: 22px;
+        padding: 5px 10px;
+    }
+}
