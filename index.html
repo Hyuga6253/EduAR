@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HISTORIA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        #contentFrame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        #musicButton {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 99999;
+            padding: 12px 18px;
+            border: 1px solid #c99a45;
+            border-radius: 30px;
+            background: rgba(8, 23, 44, 0.95);
+            color: #f1d49a;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <iframe
+        id="contentFrame"
+        src="home.html"
+        allow="camera; microphone; autoplay; fullscreen"
+        allowfullscreen>
+    </iframe>
+
+    <audio id="bgMusic" loop>
+        <source src="kerajaan-dahulu.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicButton" onclick="toggleMusic()">
+        🎵 PLAY MUSIC
+    </button>
+
+    <script>
+        const music = document.getElementById("bgMusic");
+        const frame = document.getElementById("contentFrame");
+        const button = document.getElementById("musicButton");
+
+        let musicStarted = false;
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().then(() => {
+                    musicStarted = true;
+                    button.textContent = "🔇 MUTE MUSIC";
+                }).catch(error => {
+                    console.log("Audio playback failed:", error);
+                });
+            } else {
+                music.pause();
+                button.textContent = "🎵 PLAY MUSIC";
+            }
+        }
+
+        frame.addEventListener("load", function() {
+            try {
+                const page = frame.contentWindow.location.pathname;
+
+                if (page.endsWith("/ar-test.html")) {
+                    music.pause();
+                    button.style.display = "none";
+                    button.textContent = "🎵 PLAY MUSIC";
+                } else {
+                    button.style.display = "block";
+
+                    if (musicStarted && music.paused) {
+                        music.play().then(() => {
+                            button.textContent = "🔇 MUTE MUSIC";
+                        }).catch(() => {});
+                    }
+                }
+            } catch (error) {
+                console.log("Page detection error:", error);
+            }
+        });
+    </script>
+
+</body>
+</html>
