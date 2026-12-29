@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>EduAR - AR Test</title>
+    <title>HISTORIA - AUGMENTED REALITY</title>
 
     <script src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.1.4/dist/mindar-image.prod.js"></script>
     <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
@@ -14,6 +14,34 @@
         body {
             margin: 0;
         }
+
+        #historiaHeader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    background: rgba(8, 23, 44, 0.95);
+    border-bottom: 2px solid #c99a45;
+    color: #f1d49a;
+    text-align: center;
+    z-index: 9998;
+}
+
+#backButton {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 9px 12px;
+    background: #c99a45;
+    color: #10213a;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
 
         #audioButton {
             display: none;
@@ -35,8 +63,26 @@
 
 <body>
 
-    <button id="audioButton">🔊 Hidupkan Suara</button>
+    <div id="historiaHeader">
 
+        <button id="backButton" onclick="window.location.href='sejarah.html'">
+
+            ← BACK
+
+        </button>
+
+        <strong>HISTORIA</strong>
+
+        <div style="font-size: 10px; letter-spacing: 2px; margin-top: 4px;">
+
+            AUGMENTED REALITY EXPERIENCE
+
+        </div>
+
+    </div>
+
+    <button id="audioButton">🔊 Hidupkan Suara</button>
+    
     <a-scene
         mindar-image="imageTargetSrc: ./targetscompleted.mind;"
         color-space="sRGB"
