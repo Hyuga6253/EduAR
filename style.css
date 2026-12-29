@@ -164,6 +164,8 @@ body {
 @media (max-width: 767px) {
 
     .navbar {
+        position: relative;
+        width: 100%;
         padding: 18px 16px;
         display: flex;
         justify-content: space-between;
