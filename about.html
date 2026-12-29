@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About HISTORIA</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body {
+
+            background-image: url("historia-bg.jpeg");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+            background-repeat: no-repeat;
+
+            min-height: 100vh;
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+        }
+
+        .about-container {
+
+            max-width: 950px;
+
+            margin: 70px auto;
+
+            padding: 45px;
+
+            background: rgba(8, 23, 44, 0.90);
+
+            border: 1px solid #c99a45;
+
+            border-radius: 12px;
+
+            color: #ffffff;
+
+            line-height: 1.8;
+
+            box-sizing: border-box;
+
+        }
+
+        .about-title {
+
+            text-align: center;
+
+            color: #e8c477;
+
+            font-size: 36px;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 8px;
+
+        }
+
+        .about-subtitle {
+
+            text-align: center;
+
+            color: #ffffff;
+
+            font-size: 19px;
+
+            font-style: italic;
+
+            margin-bottom: 35px;
+
+        }
+
+        .about-container p {
+
+            font-size: 16px;
+
+            text-align: justify;
+
+            margin-bottom: 22px;
+
+        }
+
+        .about-highlight {
+
+            color: #e8c477;
+
+            font-weight: bold;
+
+        }
+
+        .about-ending {
+
+            text-align: center;
+
+            color: #e8c477;
+
+            font-size: 19px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            margin-top: 35px;
+
+        }
+
+        @media (max-width: 767px) {
+
+            .about-container {
+
+                margin: 35px 15px;
+
+                padding: 25px 20px;
+
+            }
+
+            .about-title {
+
+                font-size: 27px;
+
+            }
+
+            .about-container p {
+
+                font-size: 14px;
+
+            }
+
+            .about-ending {
+
+                font-size: 15px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <h1>HISTORIA</h1>
+
+        <div class="menu-container">
+
+            <button class="menu-button" onclick="toggleMenu()">
+
+                ☰
+
+            </button>
+
+            <div class="dropdown-menu" id="dropdownMenu">
+
+                <a href="index.html">HOME</a>
+
+                <a href="sejarah.html">SELECT CHAPTER</a>
+
+                <a href="about.html">ABOUT HISTORIA</a>
+
+                <a href="team.html">MEET THE INNOVATORS</a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="about-container">
+
+        <h2 class="about-title">ABOUT HISTORIA</h2>
+
+        <h3 class="about-subtitle">
+
+            History Comes Alive
+
+        </h3>
+
+        <p>
+
+            <span class="about-highlight">HISTORIA</span> is an 
+
+            Augmented Reality (AR)-Enhanced E-Comic Learning Module 
+
+            designed to transform the teaching and learning of History 
+
+            (Sejarah) into an engaging, interactive and immersive experience.
+
+        </p>
+
+        <p>
+
+            By integrating digital comic storytelling with Augmented 
+
+            Reality technology, HISTORIA brings historical events, 
+
+            characters and narratives to life through visually appealing 
+
+            illustrations and interactive digital experiences.
+
+        </p>
+
+        <p>
+
+            The E-Comic combines creative visual storytelling, 
+
+            historical knowledge and digital technology to help students 
+
+            explore the past, understand historical events and develop 
+
+            a deeper appreciation of history.
+
+        </p>
+
+        <p>
+
+            Designed to complement the national History curriculum, 
+
+            HISTORIA offers an alternative approach to conventional 
+
+            learning by making historical knowledge more accessible, 
+
+            engaging and memorable.
+
+        </p>
+
+        <p>
+
+            <strong>
+
+                With HISTORIA, history is no longer just something 
+
+                students read about, it is something they can explore, 
+
+                experience and discover.
+
+            </strong>
+
+        </p>
+
+        <div class="about-ending">
+
+            <em>Read. Scan. Explore. Experience.</em>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        function toggleMenu() {
+
+            const menu = document.getElementById("dropdownMenu");
+
+            if (menu.style.display === "block") {
+
+                menu.style.display = "none";
+
+            } else {
+
+                menu.style.display = "block";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
