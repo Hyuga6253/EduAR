@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meet the Innovators - HISTORIA</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body {
+
+            background-image: url("historia-bg.jpeg");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+            background-repeat: no-repeat;
+
+            min-height: 100vh;
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+        }
+
+        .team-intro {
+
+            text-align: center;
+
+            padding: 45px 20px 30px;
+
+            color: white;
+
+        }
+
+        .team-intro h2 {
+
+            color: #e8c477;
+
+            font-size: 38px;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 12px;
+
+        }
+
+        .team-intro h3 {
+
+            display: inline-block;
+
+            background: #c99a45;
+
+            color: #10213a;
+
+            padding: 8px 30px;
+
+            font-size: 21px;
+
+            font-style: italic;
+
+            margin: 5px 0 15px;
+
+        }
+
+        .team-intro p {
+
+            max-width: 650px;
+
+            margin: 0 auto;
+
+            line-height: 1.6;
+
+            font-size: 16px;
+
+        }
+
+        .team-container {
+
+            max-width: 1000px;
+
+            margin: 0 auto 60px;
+
+            padding: 20px;
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 30px;
+
+        }
+
+        .team-card {
+
+            background: rgba(8, 23, 44, 0.94);
+
+            border: 2px solid #c99a45;
+
+            border-radius: 22px;
+
+            padding: 20px;
+
+            text-align: center;
+
+            color: white;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.35);
+
+        }
+
+        .team-card img {
+
+            width: 180px;
+
+            height: 200px;
+
+            object-fit: contain;
+
+            object-position: bottom;
+
+            display: block;
+
+            margin: 0 auto 15px;
+
+        }
+
+        .team-name {
+
+            background: linear-gradient(
+
+                90deg,
+
+                #c99a45,
+
+                #f5dda0,
+
+                #c99a45
+
+            );
+
+            color: #10213a;
+
+            border-radius: 30px;
+
+            padding: 12px 8px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            margin-bottom: 10px;
+
+        }
+
+        .team-role {
+
+            color: #e8c477;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            margin-bottom: 12px;
+
+        }
+
+        .team-description {
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin: 0;
+
+        }
+
+        @media (max-width: 767px) {
+
+            .team-intro {
+
+                padding: 35px 15px 20px;
+
+            }
+
+            .team-intro h2 {
+
+                font-size: 27px;
+
+                letter-spacing: 1px;
+
+            }
+
+            .team-intro h3 {
+
+                font-size: 17px;
+
+                padding: 8px 15px;
+
+            }
+
+            .team-intro p {
+
+                font-size: 14px;
+
+            }
+
+            .team-container {
+
+                grid-template-columns: 1fr;
+
+                padding: 15px;
+
+                gap: 22px;
+
+            }
+
+            .team-card {
+
+                padding: 18px;
+
+            }
+
+            .team-card img {
+
+                width: 160px;
+
+                height: 180px;
+
+            }
+
+            .team-name {
+
+                font-size: 16px;
+
+            }
+
+            .team-description {
+
+                font-size: 13px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <h1>HISTORIA</h1>
+
+        <div class="menu-container">
+
+            <button class="menu-button" onclick="toggleMenu()">
+
+                ☰
+
+            </button>
+
+            <div class="dropdown-menu" id="dropdownMenu">
+
+                <a href="index.html">HOME</a>
+
+                <a href="sejarah.html">SELECT CHAPTER</a>
+
+                <a href="about.html">ABOUT HISTORIA</a>
+
+                <a href="team.html">MEET THE INNOVATORS</a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <section class="team-intro">
+
+        <h2>MEET THE INNOVATORS</h2>
+
+        <h3>The Team Behind HISTORIA</h3>
+
+        <p>
+
+            A passionate team of education leaders and innovators
+
+            working together to bring history to life through
+
+            an engaging, technology-enhanced learning experience.
+
+        </p>
+
+    </section>
+
+    <main class="team-container">
+
+        <!-- MEMBER 1 -->
+
+        <div class="team-card">
+
+            <img src="pn-normaniza.png" alt="Pn. Normaniza binti Ahmad">
+
+            <div class="team-name">
+
+                Pn. Normaniza binti Ahmad
+
+            </div>
+
+            <div class="team-role">
+
+                Project Advisor
+
+            </div>
+
+            <p class="team-description">
+
+                The Principal and strategic advisor who provides
+
+                invaluable guidance, continuous support and
+
+                institutional backing for the development and
+
+                implementation of HISTORIA.
+
+            </p>
+
+        </div>
+
+        <!-- MEMBER 2 -->
+
+        <div class="team-card">
+
+            <img src="ts-rizuan-shah.png" alt="Ts. Rizuan Shah bin Hapipi">
+
+            <div class="team-name">
+
+                Ts. Rizuan Shah bin Hapipi
+
+            </div>
+
+            <div class="team-role">
+
+                Lead Innovator
+
+            </div>
+
+            <p class="team-description">
+
+                The initiator and creative mastermind behind
+
+                HISTORIA, who conceptualised the idea, designed
+
+                the overall innovation and led the development
+
+                of the AR-enhanced e-comic learning module.
+
+            </p>
+
+        </div>
+
+        <!-- MEMBER 3 -->
+
+        <div class="team-card">
+
+            <img src="pn-norhayati.png" alt="Pn. Norhayati binti Alias">
+
+            <div class="team-name">
+
+                Pn. Norhayati binti Alias
+
+            </div>
+
+            <div class="team-role">
+
+                Content Expert
+
+            </div>
+
+            <p class="team-description">
+
+                A Master Teacher for History (Sejarah) with deep
+
+                subject expertise, who ensures the accuracy,
+
+                relevance and alignment of content with the
+
+                national curriculum and SPM requirements.
+
+            </p>
+
+        </div>
+
+        <!-- MEMBER 4 -->
+
+        <div class="team-card">
+
+            <img src="enc-fathurrahman.png" alt="Enc. Fatthurrahman bin Johari">
+
+            <div class="team-name">
+
+                Enc. Fatthurrahman bin Johari
+
+            </div>
+
+            <div class="team-role">
+
+                Technology Assistant
+
+            </div>
+
+            <p class="team-description">
+
+                The technology specialist who supports the
+
+                technical development and digital integration
+
+                of HISTORIA, working closely with the Lead
+
+                Innovator to refine and enhance the overall product.
+
+            </p>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        function toggleMenu() {
+
+            const menu = document.getElementById("dropdownMenu");
+
+            if (menu.style.display === "block") {
+
+                menu.style.display = "none";
+
+            } else {
+
+                menu.style.display = "block";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
