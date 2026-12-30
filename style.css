@@ -121,7 +121,7 @@ body {
     font-size: clamp(42px, 10vw, 75px);
     color: #f1d49a;
     letter-spacing: 6px;
-    margin: 25px 0 10px;
+    margin: 40px 0 10px;
     text-shadow: 0 3px 15px black;
 }
 
@@ -129,7 +129,7 @@ body {
     font-size: 14px;
     letter-spacing: 3px;
     margin-top: 0;
-    margin-bottom: 65px;
+    margin-bottom: 125px;
 }
 
 .start-button {
