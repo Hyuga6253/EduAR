@@ -75,21 +75,24 @@ self.addEventListener("fetch", event => {
     }
 
     // Fail CSS, JavaScript, gambar dan font
-    if (["style", "script", "image", "font"].includes(request.destination)) {
-        event.respondWith(
-            caches.match(request).then(cached => {
-                if (cached) return cached;
+if (["style", "script", "image", "font"].includes(request.destination)) {
 
-                return fetch(request).then(response => {
-                    if (response.ok) {
-                        const copy = response.clone();
-                        caches.open(CACHE_NAME).then(cache => {
-                            cache.put(request, copy);
-                        });
-                    }
-                    return response;
-                });
+    event.respondWith(
+        fetch(request)
+            .then(response => {
+                if (response.ok) {
+                    const copy = response.clone();
+
+                    caches.open(CACHE_NAME).then(cache => {
+                        cache.put(request, copy);
+                    });
+                }
+
+                return response;
             })
-        );
-    }
+            .catch(async () => {
+                return await caches.match(request);
+            })
+    );
+}
 });
