@@ -100,6 +100,15 @@ body {
     max-width: 650px;
 }
 
+.welcome-text
+{
+    color: #e4bd72;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin: 0 0 5px;
+    text-shadow: 0 2px 8px black;
+}
+
 .subtitle {
     color: #e4bd72;
     font-size: 14px;
@@ -152,7 +161,7 @@ body {
 
     .hero {
         background-position: center center;
-        padding-bottom: 65px;
+        padding-bottom: 130px;
     }
 
     .hero-content h2 {
