@@ -102,10 +102,10 @@ body {
 
 .welcome-text
 {
-    color: #e4bd72;
-    font-size: 18px;
+    color: #f5f5f0;
+    font-size: 24px;
     letter-spacing: 5px;
-    margin: 0 0 5px;
+    margin: 0 0 10px;
     text-shadow: 0 2px 8px black;
 }
 
@@ -162,7 +162,7 @@ body {
     .hero {
         background-position: center center;
         align-items: center;
-        padding: 20px 20px 100px;
+        padding: 150px 20px 40px;
     }
 
     .hero-content{
