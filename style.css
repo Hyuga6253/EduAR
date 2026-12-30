@@ -161,8 +161,8 @@ body {
 
     .hero {
         background-position: center center;
-        align-items: center;
-        padding: 150px 20px 40px;
+        align-items: flex-start;
+        padding: 65px 20px 40px;
     }
 
     .hero-content{
