@@ -24,11 +24,23 @@ body {
     z-index: 10;
 }
 
-.navbar h1 {
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.brand span {
     color: #e4bd72;
     font-size: 25px;
     letter-spacing: 4px;
-    margin: 0;
+    font-weight: bold;
 }
 
 .menu-button {
@@ -268,11 +280,15 @@ body {
         gap: 12px;
     }
 
-    .navbar h1 {
-        font-size: 19px;
-        letter-spacing: 2px;
-        white-space: nowrap;
-    }
+    .brand span {
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.brand img {
+    width: 34px;
+    height: 34px;
+}
 
     .menu-container {
         flex-shrink: 0;
