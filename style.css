@@ -113,7 +113,7 @@ body {
     color: #e4bd72;
     font-size: 14px;
     letter-spacing: 3px;
-    margin-top: 15px;
+    margin-top: 10px;
     margin-bottom: 8px;
 }
 
@@ -137,8 +137,8 @@ body {
     color: #10213a;
     border: none;
     border-radius: 5px;
-    padding: 16px 38px;
-    font-size: 15px;
+    padding: 20px 40px;
+    font-size: 20px;
     font-weight: bold;
     letter-spacing: 2px;
     cursor: pointer;
