@@ -299,3 +299,25 @@ body {
         padding: 5px 10px;
     }
 }
+/* FIX HISTORIA BRAND LOGO */
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    position: relative;
+    z-index: 20;
+}
+
+.brand img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand span {
+    display: inline-block;
+    white-space: nowrap;
+}
