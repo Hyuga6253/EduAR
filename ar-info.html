@@ -48,6 +48,7 @@
         }
 
         .navbar {
+            position: relative;
 
             width: 100%;
 
@@ -58,6 +59,8 @@
             justify-content: space-between;
 
             align-items: center;
+
+            z-index: 10;
 
         }
 
@@ -81,7 +84,7 @@
 
             max-width: 1100px;
 
-            margin: 35px auto 60px;
+            margin: 25px auto 60px;
 
             padding: 35px;
 
@@ -284,7 +287,10 @@
 
     <header class="navbar">
 
-    <h1>HISTORIA</h1>
+    <div class="brand">
+        <img src="icon.png" alt="HISTORIA Logo">
+        <span>HISTORIA</span>
+    </div>
 
     <div class="menu-container">
 
